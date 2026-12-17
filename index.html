@@ -90,13 +90,19 @@
 
         .cake-animation {
             font-size: 5rem;
-            animation: bounce 1s infinite;
+            animation: bounce 1s infinite, spin 3s linear infinite;
             cursor: pointer;
             transition: transform 0.3s;
         }
 
         .cake-animation:hover {
-            transform: rotate(20deg) scale(1.2);
+            transform: rotate(20deg) scale(1.3);
+            animation: bounce 0.3s infinite, spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         @keyframes bounce {
@@ -186,7 +192,6 @@
             cursor: pointer;
             padding: 20px;
             border-radius: 15px;
-            background: rgba(240, 147, 251, 0.2);
             transition: all 0.3s ease;
             min-height: 150px;
             display: flex;
@@ -195,9 +200,15 @@
             justify-content: center;
         }
 
+        .gift-box:nth-child(1) { background: rgba(255, 107, 157, 0.3); }
+        .gift-box:nth-child(2) { background: rgba(255, 165, 0, 0.3); }
+        .gift-box:nth-child(3) { background: rgba(255, 215, 0, 0.3); }
+        .gift-box:nth-child(4) { background: rgba(144, 238, 144, 0.3); }
+        .gift-box:nth-child(5) { background: rgba(135, 206, 250, 0.3); }
+        .gift-box:nth-child(6) { background: rgba(221, 160, 221, 0.3); }
+
         .gift-box:hover {
             transform: translateY(-5px);
-            background: rgba(240, 147, 251, 0.4);
         }
 
         .box-question {
@@ -260,10 +271,27 @@
             opacity: 1;
         }
 
-        .cinema-text {
+        /* Cinema szöveg - vízszintesen */
+        .cinema-text-top {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .cinema-text-bottom {
             color: white;
             font-size: 1.5rem;
-            margin-bottom: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .cinema-text-top, .cinema-text-bottom {
+                font-size: 1rem;
+            }
         }
 
         .final-message {
@@ -306,6 +334,54 @@
         @keyframes sway {
             0%, 100% { transform: translateX(0); }
             50% { transform: translateX(20px); }
+        }
+
+        /* Cinema szöveg - container mellett, kívül */
+        .cinema-text-left {
+            position: absolute;
+            left: -180px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.5);
+            max-width: 150px;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .cinema-text-right {
+            position: absolute;
+            right: -180px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.5);
+            max-width: 150px;
+            line-height: 1.3;
+            text-align: center;
+            animation: pulse-text 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.1); }
+        }
+
+        .cinema-text-right {
+            animation: pulse-text 2s ease-in-out infinite;
+        }
+
+        .cinema-page .container {
+            position: relative;
+        }
+
+        .cinema-page .slideshow-container {
+            position: relative;
+            z-index: 1;
         }
 
         .falling-hearts {
@@ -529,6 +605,23 @@
         .page.active .big-text {
             opacity: 1;
         }
+
+        /* Gyertyák */
+        .candle {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .candle:hover {
+            transform: scale(1.2);
+            filter: brightness(1.3);
+        }
+
+        .candle.blown {
+            opacity: 0;
+            transform: scale(0);
+        }
     </style>
 </head>
 <body>
@@ -573,10 +666,12 @@
         <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
     </div>
 
     <div class="container">
-        <!-- 1. oldal: Kezdő -->
+        <!-- 1. oldal: Kezdő - Boldog születésnapot -->
         <div class="page active">
             <div class="cake-animation">🎂</div>
             <h1 class="typewriter">Boldog Születésnapot, Nyunyu!</h1>
@@ -584,23 +679,25 @@
             <button class="next-btn" onclick="startEverything()">🎵 Kezdjük! 🎁</button>
         </div>
 
-        <!-- 2. oldal: 4 év -->
+        <!-- 2. oldal: Bábok találkozása -->
         <div class="page">
-            <h2>4 év... 💕</h2>
-            <div class="text-box">
-                <p>Kedves Nyunyu!</p>
-                <p>Hihetetlen, hogy már majdnem 4 éve vagyunk együtt...</p>
-                <p>4 év tele szeretettel, ölelésekkel, és olyan pillanatokkal, amiket soha nem felejtek el.</p>
-                <p>Ma a te különleges napod, és szeretném, ha tudnád...</p>
-                <p><strong>Mennyit jelentesz nekem. ❤️</strong></p>
+            <div style="position: relative; height: 300px; margin: 80px 0;">
+                <div id="person1" style="position: absolute; left: 10%; top: 50%; transform: translateY(-50%); font-size: 5rem; transition: all 3s ease;">👨</div>
+                <div id="person2" style="position: absolute; right: 10%; top: 50%; transform: translateY(-50%); font-size: 5rem; transition: all 3s ease;">👩</div>
+                <div id="bigHeart" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0); font-size: 8rem; opacity: 0; transition: all 1.5s ease;">❤️</div>
             </div>
             <button class="prev-btn" onclick="prevPage()">← Vissza</button>
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
 
-        <!-- 3. oldal: Számláló -->
+        <!-- 3. oldal: 4 év + Számláló -->
         <div class="page">
-            <h2>Együtt...</h2>
+            <h2>4 éve hogy boldogítsuk egymást... 💕</h2>
+            <div class="text-box">
+                <p>Annyira hálás vagyok, amiért vagy nekem, és mellettem vagy mindig, mindennek ellenére.</p>
+                <p>Szeretném, ha ez a szülinapod <span style="color: #ff0000; font-weight: bold;">TÖKÉLETES</span> lenne!</p>
+            </div>
+            
             <div class="counter-container">
                 <div class="counter-box">
                     <div class="counter-number" id="years">0</div>
@@ -615,7 +712,7 @@
                     <div class="counter-label">nap</div>
                 </div>
             </div>
-            <p style="margin-top: 30px; font-size: 1.3rem; color: #764ba2;">És számolunk tovább... ❤️</p>
+            
             <button class="prev-btn" onclick="prevPage()">← Vissza</button>
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
@@ -662,7 +759,7 @@
 
         <!-- 5. oldal: Képek slideshow -->
         <div class="page cinema-page">
-            <p class="cinema-text">🎬 Pillanatok... 💕</p>
+            <p class="cinema-text-left">A GYERE ÁTNÁL TÖBBET ÉR A</p>
             <div class="slideshow-container">
                 <img class="slide-image active" src="1.jpg" alt="">
                 <img class="slide-image" src="2.jpg" alt="">
@@ -694,6 +791,7 @@
                 <img class="slide-image" src="IMG_4440.jpg" alt="">
                 <img class="slide-image" src="IMG_4441.jpg" alt="">
             </div>
+            <p class="cinema-text-right">GYERE HAZA!</p>
             <button class="prev-btn" onclick="prevPage()">← Vissza</button>
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
@@ -701,17 +799,69 @@
         <!-- 6. oldal: Záró -->
         <div class="page">
             <div class="balloons">🎈🎈🎈</div>
-            <h2>Köszönöm, hogy vagy! 💝</h2>
+            <h2>SZERELMEM! 💝</h2>
+            
             <div class="final-message">
-                <p>Nyunyu, nem tudom, hol lennék nélküled... 🥺</p>
-                <p>Köszönöm, hogy mindig mellettem állsz. Hogy erős vagy, amikor nekem már nincs erőm.</p>
-                <p>Köszönöm, hogy mindent megteszel értünk, és hogy olyan keményen küzdesz a jövőnkért.</p>
-                <p><strong>Látom ezt. Értékelem. És olyan hálás vagyok érte. ❤️</strong></p>
-                <p>Te vagy a legnagyobb ajándék az életemben.</p>
-                <p>4 éve vagyunk együtt, és remélem, hogy még 400 év lesz előttünk... 💕</p>
-                <p class="big-text">Nagyon, de nagyon szeretlek! ❤️</p>
-                <p class="signature">Boldog születésnapot, Nyunyu! 🎂✨<br>- A te babácskád, örökké 💕</p>
+                <p>Nem tudom elégszer mondani, hogy mennyire szeretlek, te jelented az egész világot nekem, tőled jobb társat NEM is kívánhatnék, legszebb napom volt amikor megismertelek téged!!!!</p>
+                <p>Hihetetlen, hogy már lassan 4 éve vagyunk egymásnak, és remélem nagyon sok sok sok év lesz még ebből!!</p>
+                <p class="big-text">NAGYON BOLDOG SZÜLETÉSNAPOT KINCSEM! 🎂✨</p>
+                <p class="signature">- A te babácskád, örökké 💕</p>
             </div>
+            <button class="prev-btn" onclick="prevPage()">← Vissza</button>
+            <button class="next-btn" onclick="nextPage()">Tovább →</button>
+        </div>
+
+        <!-- 7. oldal: Gyertyák -->
+        <div class="page">
+            <div class="balloons">🎂🎂🎂</div>
+            <h2>Fújd el a gyertyákat! 🎂</h2>
+            <p>Kívánj valamit... ✨</p>
+            
+            <div style="margin: 50px 0;">
+                <div style="display: flex; justify-content: center; gap: 20px; font-size: 4rem;">
+                    <span class="candle" onclick="blowCandle(this)">🕯️</span>
+                    <span class="candle" onclick="blowCandle(this)">🕯️</span>
+                    <span class="candle" onclick="blowCandle(this)">🕯️</span>
+                    <span class="candle" onclick="blowCandle(this)">🕯️</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 1.1rem; color: #764ba2;">Kattints a gyertyákra, hogy elfújd őket! 💨</p>
+            
+            <button class="prev-btn" onclick="prevPage()">← Vissza</button>
+            <button class="next-btn" onclick="nextPage()">Tovább →</button>
+        </div>
+
+        <!-- 8. oldal: "Ajándék" (vicces) -->
+        <div class="page">
+            <h2>És a jól megérdemelt ajándékod... 🎁</h2>
+            <p style="font-size: 1.2rem; margin: 30px 0;">Nyisd ki! 👇</p>
+            
+            <div style="margin: 50px 0;">
+                <div id="giftBox" onclick="openFinalGift()" style="
+                    font-size: 10rem;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    display: inline-block;
+                ">🎁</div>
+                
+                <div id="giftReveal" style="
+                    display: none;
+                    font-size: 8rem;
+                    margin-top: 30px;
+                    animation: fadeIn 0.5s ease;
+                ">🖕</div>
+                
+                <p id="giftText" style="
+                    display: none;
+                    font-size: 1.5rem;
+                    color: #764ba2;
+                    font-weight: bold;
+                    margin-top: 20px;
+                    animation: fadeIn 0.5s ease 0.3s backwards;
+                ">Kapd be! 😂😂😂</p>
+            </div>
+            
             <button class="prev-btn" onclick="prevPage()">← Vissza</button>
             <button onclick="goToPage(0)">🔄 Kezdjük elölről</button>
         </div>
@@ -749,9 +899,14 @@
                 startSlideshow();
             }
             
-            // Ha a számlálós oldalra lépünk
+            // Ha a 4 év oldalra lépünk - számláló
             if (index === 2) { // 3. oldal
-                startCounter();
+                setTimeout(startCounter, 500); // Kis késleltetéssel indul
+            }
+            
+            // Ha a bábok oldalra lépünk - animáció
+            if (index === 1) { // 2. oldal
+                setTimeout(startMeetingAnimation, 500);
             }
         }
 
@@ -822,11 +977,11 @@
                         } else {
                             clearInterval(typeInterval);
                         }
-                    }, 50);
+                    }, 80);
                 }, totalDelay);
                 
                 // Következő elem csak akkor kezd, ha az előző végzett
-                totalDelay += textLength * 50 + 300; // +300ms szünet elemek között
+                totalDelay += textLength * 80 + 300; // +300ms szünet elemek között
             });
         }
 
@@ -836,6 +991,54 @@
 
         function openBox(box) {
             box.classList.toggle('opened');
+            
+            // Konfetti a dobozból!
+            if (box.classList.contains('opened')) {
+                const rect = box.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const particle = document.createElement('div');
+                        particle.style.position = 'fixed';
+                        particle.style.left = centerX + 'px';
+                        particle.style.top = centerY + 'px';
+                        particle.style.width = '8px';
+                        particle.style.height = '8px';
+                        particle.style.borderRadius = '50%';
+                        particle.style.background = ['#ff6b9d', '#667eea', '#f093fb', '#ffd700'][Math.floor(Math.random() * 4)];
+                        particle.style.pointerEvents = 'none';
+                        particle.style.zIndex = '9999';
+                        
+                        const angle = (Math.PI * 2 * i) / 20;
+                        const velocity = 100 + Math.random() * 100;
+                        const vx = Math.cos(angle) * velocity;
+                        const vy = Math.sin(angle) * velocity;
+                        
+                        document.body.appendChild(particle);
+                        
+                        let posX = centerX;
+                        let posY = centerY;
+                        let frame = 0;
+                        
+                        const animate = () => {
+                            frame++;
+                            posX += vx * 0.05;
+                            posY += vy * 0.05 + frame * 0.5;
+                            
+                            particle.style.left = posX + 'px';
+                            particle.style.top = posY + 'px';
+                            particle.style.opacity = 1 - (frame / 60);
+                            
+                            if (frame < 60) requestAnimationFrame(animate);
+                            else particle.remove();
+                        };
+                        
+                        animate();
+                    }, i * 10);
+                }
+            }
         }
 
         document.addEventListener('keydown', (e) => {
@@ -956,6 +1159,37 @@
             }).catch(() => {});
         });
 
+        // Bábok találkozása animáció
+        function startMeetingAnimation() {
+            const person1 = document.getElementById('person1');
+            const person2 = document.getElementById('person2');
+            const bigHeart = document.getElementById('bigHeart');
+            
+            if (!person1 || !person2 || !bigHeart) return;
+            
+            // Bábok középre mennek
+            setTimeout(() => {
+                person1.style.left = '45%';
+                person2.style.left = '45%';
+            }, 500);
+            
+            // Bábok eltűnnek, szív megjelenik
+            setTimeout(() => {
+                person1.style.opacity = '0';
+                person2.style.opacity = '0';
+                
+                setTimeout(() => {
+                    bigHeart.style.transform = 'translate(-50%, -50%) scale(1)';
+                    bigHeart.style.opacity = '1';
+                    
+                    // Szív pulzál
+                    setTimeout(() => {
+                        bigHeart.style.animation = 'pulse 1.5s ease-in-out infinite';
+                    }, 1500);
+                }, 500);
+            }, 3500);
+        }
+
         // Slideshow: minden kép egyszer, aztán megáll
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide-image');
@@ -982,6 +1216,82 @@
                 
                 slides[currentSlide].classList.add('active');
             }, 800);
+        }
+
+        // Gyertyák elfújása
+        function blowCandle(candle) {
+            candle.classList.add('blown');
+            
+            // Füst effekt
+            const rect = candle.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top;
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const smoke = document.createElement('div');
+                    smoke.style.position = 'fixed';
+                    smoke.style.left = centerX + 'px';
+                    smoke.style.top = centerY + 'px';
+                    smoke.style.width = '5px';
+                    smoke.style.height = '5px';
+                    smoke.style.borderRadius = '50%';
+                    smoke.style.background = 'rgba(150, 150, 150, 0.6)';
+                    smoke.style.pointerEvents = 'none';
+                    smoke.style.zIndex = '9999';
+                    
+                    document.body.appendChild(smoke);
+                    
+                    let posY = centerY;
+                    let opacity = 0.6;
+                    let frame = 0;
+                    
+                    const animate = () => {
+                        frame++;
+                        posY -= 2;
+                        opacity -= 0.02;
+                        
+                        smoke.style.top = posY + 'px';
+                        smoke.style.opacity = opacity;
+                        smoke.style.width = (5 + frame * 0.3) + 'px';
+                        smoke.style.height = (5 + frame * 0.3) + 'px';
+                        
+                        if (opacity > 0 && frame < 30) requestAnimationFrame(animate);
+                        else smoke.remove();
+                    };
+                    
+                    animate();
+                }, i * 50);
+            }
+            
+            // Ellenőrizzük, minden gyertyát elfújtak-e
+            const allCandles = document.querySelectorAll('.candle');
+            const blownCandles = document.querySelectorAll('.candle.blown');
+            
+            if (allCandles.length === blownCandles.length) {
+                setTimeout(() => {
+                    alert('🎉 Minden gyertya el van fújva! Teljesüljön minden kívánságod, Nyunyu! 💕');
+                }, 500);
+            }
+        }
+
+        // Ajándék kinyitása (vicces)
+        function openFinalGift() {
+            const box = document.getElementById('giftBox');
+            const reveal = document.getElementById('giftReveal');
+            const text = document.getElementById('giftText');
+            
+            if (!box || !reveal || !text) return;
+            
+            // Doboz eltűnik
+            box.style.transform = 'scale(0) rotate(360deg)';
+            box.style.opacity = '0';
+            
+            setTimeout(() => {
+                box.style.display = 'none';
+                reveal.style.display = 'block';
+                text.style.display = 'block';
+            }, 300);
         }
     </script>
 </body>
