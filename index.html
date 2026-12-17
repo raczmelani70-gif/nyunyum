@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Boldog Születésnapot Nyunyu! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .page-indicator {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .page.active {
+            display: block;
+            animation: page-enter 0.8s ease forwards;
+        }
+
+        @keyframes page-enter {
+            from { 
+                opacity: 0;
+                transform: rotateY(90deg) scale(0.5);
+            }
+            to { 
+                opacity: 1;
+                transform: rotateY(0) scale(1);
+            }
+        }
+
+        .cake-animation {
+            font-size: 5rem;
+            animation: bounce 1s infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cake-animation:hover {
+            transform: rotate(20deg) scale(1.2);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #764ba2;
+            margin: 20px 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            margin: 15px 0;
+        }
+
+        .text-box {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            animation: pulse-button 1.5s infinite;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+        }
+
+        @keyframes pulse-button {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+            }
+            50% { 
+                transform: scale(1.15);
+                box-shadow: 0 0 40px 15px rgba(102, 126, 234, 0.8);
+            }
+        }
+
+        .prev-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.05); }
+            50% { transform: scale(1.1); }
+        }
+
+        .boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .gift-box {
+            cursor: pointer;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(240, 147, 251, 0.2);
+            transition: all 0.3s ease;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-5px);
+            background: rgba(240, 147, 251, 0.4);
+        }
+
+        .box-question {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .box-lid {
+            font-size: 4rem;
+            transition: all 0.3s ease;
+        }
+
+        .box-content {
+            display: none;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .gift-box.opened .box-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .gift-box.opened .box-question {
+            display: none;
+        }
+
+        .gift-box.opened .box-lid {
+            opacity: 0.3;
+            transform: translateY(-10px);
+        }
+
+        .cinema-page {
+            background: #000 !important;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-image {
+            position: absolute;
+            max-width: 90%;
+            max-height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide-image.active {
+            opacity: 1;
+        }
+
+        .cinema-text {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .final-message {
+            background: rgba(240, 147, 251, 0.15);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 25px 0;
+        }
+
+        .big-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 25px 0;
+        }
+
+        .signature {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #f5576c;
+            margin-top: 25px;
+        }
+
+        .balloons {
+            font-size: 4rem;
+            animation: sway 2s infinite;
+            cursor: pointer;
+        }
+
+        .balloons:hover {
+            animation: balloon-pop 0.5s ease forwards;
+        }
+
+        @keyframes balloon-pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+
+        .falling-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .heart-falling {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: -50px;
+            animation: fall linear infinite;
+        }
+
+        .heart-falling::before,
+        .heart-falling::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 32px;
+            border-radius: 20px 20px 0 0;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+        }
+
+        .heart-falling::before {
+            left: -10px;
+            transform: rotate(-45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .heart-falling::after {
+            left: 10px;
+            transform: rotate(45deg);
+            transform-origin: 0% 100%;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -50px;
+                opacity: 1;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110vh;
+                opacity: 0.5;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            p { font-size: 1rem; }
+            .page { padding: 25px; }
+            .slideshow-container { height: 50vh; }
+        }
+
+        /* Konfetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 9998;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                top: 110vh;
+                transform: translateX(100px) rotate(720deg);
+            }
+        }
+
+        /* Rejtett üzenet */
+        .secret-trigger {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10001;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .secret-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            z-index: 10002;
+            max-width: 400px;
+            text-align: center;
+            animation: secret-appear 0.5s ease forwards;
+        }
+
+        .secret-message.show {
+            display: block;
+        }
+
+        @keyframes secret-appear {
+            from { 
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            to { 
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .secret-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10001;
+        }
+
+        .secret-overlay.show {
+            display: block;
+        }
+
+        /* Számláló */
+        .counter-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .counter-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            min-width: 120px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .counter-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .counter-label {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #fff 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle-fade 1s ease-out forwards;
+            z-index: 9997;
+        }
+
+        @keyframes sparkle-fade {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+
+        /* Typewriter effect */
+        .page h1,
+        .page h2,
+        .page p,
+        .page .box-question,
+        .page .cinema-text,
+        .page .signature,
+        .page .big-text {
+            opacity: 0;
+        }
+
+        .page.active h1,
+        .page.active h2,
+        .page.active p,
+        .page.active .box-question,
+        .page.active .cinema-text,
+        .page.active .signature,
+        .page.active .big-text {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="Mehringer sosehol - REMÉLEM feat. Indigo [youaretube.com].mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="secret-trigger" onclick="toggleSecret()">💝</div>
+    
+    <div class="secret-overlay" id="secretOverlay" onclick="toggleSecret()"></div>
+    <div class="secret-message" id="secretMessage">
+        <h2 style="color: #764ba2; margin-bottom: 20px;">💕 Titkos Üzenet 💕</h2>
+        <p style="color: #333; font-size: 1.1rem; line-height: 1.6;">
+            Nyunyu, ez egy extra titkos üzenet csak neked... ❤️<br><br>
+            Tudtad, hogy te vagy a legcsodálatosabb ember az életemben?<br><br>
+            Minden pillanat veled egy ajándék. 🎁<br><br>
+            Szeretlek, babácskám! 💕
+        </p>
+        <button onclick="toggleSecret()" style="margin-top: 20px; padding: 10px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 1rem;">Bezár ❤️</button>
+    </div>
+
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 10000;">
+        <button id="musicBtn" onclick="toggleMusic()" style="
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        ">🎵</button>
+    </div>
+
+    <div class="falling-hearts" id="fallingHearts"></div>
+    
+    <div class="page-indicator">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <div class="container">
+        <!-- 1. oldal: Kezdő -->
+        <div class="page active">
+            <div class="cake-animation">🎂</div>
+            <h1 class="typewriter">Boldog Születésnapot, Nyunyu!</h1>
+            <p>Készítettem neked valamit különlegeset... 💝</p>
+            <button class="next-btn" onclick="startEverything()">🎵 Kezdjük! 🎁</button>
+        </div>
+
+        <!-- 2. oldal: 4 év -->
+        <div class="page">
+            <h2>4 év... 💕</h2>
+            <div class="text-box">
+                <p>Kedves Nyunyu!</p>
+                <p>Hihetetlen, hogy már majdnem 4 éve vagyunk együtt...</p>
+                <p>4 év tele szeretettel, ölelésekkel, és olyan pillanatokkal, amiket soha nem felejtek el.</p>
+                <p>Ma a te különleges napod, és szeretném, ha tudnád...</p>
+                <p><strong>Mennyit jelentesz nekem. ❤️</strong></p>
+            </div>
+            <button class="prev-btn" onclick="prevPage()">← Vissza</button>
+            <button class="next-btn" onclick="nextPage()">Tovább →</button>
+        </div>
+
+        <!-- 3. oldal: Számláló -->
+        <div class="page">
+            <h2>Együtt...</h2>
+            <div class="counter-container">
+                <div class="counter-box">
+                    <div class="counter-number" id="years">0</div>
+                    <div class="counter-label">év</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="months">0</div>
+                    <div class="counter-label">hónap</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="days">0</div>
+                    <div class="counter-label">nap</div>
+                </div>
+            </div>
+            <p style="margin-top: 30px; font-size: 1.3rem; color: #764ba2;">És számolunk tovább... ❤️</p>
+            <button class="prev-btn" onclick="prevPage()">← Vissza</button>
+            <button class="next-btn" onclick="nextPage()">Tovább →</button>
+        </div>
+
+        <!-- 4. oldal: Dobozok -->
+        <div class="page">
+            <h2>Nyisd ki a dobozokat! 🎁</h2>
+            <p>Mindegyikben van egy válasz...</p>
+            <div class="boxes-grid">
+                <div class="gift-box" onclick="openBox(this)">
+                    <p class="box-question">Miért vagyok hálás?</p>
+                    <div class="box-lid">🎁</div>
+                    <div class="box-content">Mert vigyázol rám minden nap 🛡️💕</div>
+                </div>
+                <div class="gift-box" onclick="openBox(this)">
+                    <p class="box-question">Mit szeretek benned?</p>
+                    <div class="box-lid">🎁</div>
+                    <div class="box-content">A gyönyörű szemeidet 👀✨</div>
+                </div>
+                <div class="gift-box" onclick="openBox(this)">
+                    <p class="box-question">Mikor vagyok boldog?</p>
+                    <div class="box-lid">🎁</div>
+                    <div class="box-content">Amikor megölelsz 🫂</div>
+                </div>
+                <div class="gift-box" onclick="openBox(this)">
+                    <p class="box-question">Mi tesz boldoggá?</p>
+                    <div class="box-lid">🎁</div>
+                    <div class="box-content">A puszijaid és a mosolyod 😘😊</div>
+                </div>
+                <div class="gift-box" onclick="openBox(this)">
+                    <p class="box-question">Miért vagy hős?</p>
+                    <div class="box-lid">🎁</div>
+                    <div class="box-content">Mert dolgozol a jövőnkért 💪🏠</div>
+                </div>
+                <div class="gift-box" onclick="openBox(this)">
+                    <p class="box-question">Mi a legfontosabb?</p>
+                    <div class="box-lid">🎁</div>
+                    <div class="box-content">TE vagy! 💕</div>
+                </div>
+            </div>
+            <button class="prev-btn" onclick="prevPage()">← Vissza</button>
+            <button class="next-btn" onclick="nextPage()">Tovább →</button>
+        </div>
+
+        <!-- 5. oldal: Képek slideshow -->
+        <div class="page cinema-page">
+            <p class="cinema-text">🎬 Pillanatok... 💕</p>
+            <div class="slideshow-container">
+                <img class="slide-image active" src="1.jpg" alt="">
+                <img class="slide-image" src="2.jpg" alt="">
+                <img class="slide-image" src="3.jpg" alt="">
+                <img class="slide-image" src="4.jpg" alt="">
+                <img class="slide-image" src="5.jpg" alt="">
+                <img class="slide-image" src="6.jpg" alt="">
+                <img class="slide-image" src="IMG_2215.jpg" alt="">
+                <img class="slide-image" src="IMG_2928.jpg" alt="">
+                <img class="slide-image" src="IMG_5328.jpg" alt="">
+                <img class="slide-image" src="IMG_6970.jpg" alt="">
+                <img class="slide-image" src="p.jpg" alt="">
+                <img class="slide-image" src="temp_image_27EBC781-8465-42AB-B2D2-A15B460D9B46.jpg" alt="">
+                <img class="slide-image" src="2fd10187d0752c081cbe9af17075cbed.jpg" alt="">
+                <img class="slide-image" src="5022c05a766a5a3b09edd197da765d69.jpg" alt="">
+                <img class="slide-image" src="58b4994a71825ce430fbc2642854fe62.jpg" alt="">
+                <img class="slide-image" src="6e757d72f45588d3f3bd1eb50fae304d.jpg" alt="">
+                <img class="slide-image" src="0d320d2e482dcc48db73dcc82cd20c57.jpg" alt="">
+                <img class="slide-image" src="898fb3ba364617d74650db959aa44ec9.jpg" alt="">
+                <img class="slide-image" src="92e9e117a43dc4f91fc915121fa632c4.jpg" alt="">
+                <img class="slide-image" src="A0CB2B72-5749-45AE-887C-3093EB605E7C.jpg" alt="">
+                <img class="slide-image" src="A0CB2B72-5749-45AE-887C-3093EB605E7Cdfg.jpg" alt="">
+                <img class="slide-image" src="dfgdfgdggd.jpg" alt="">
+                <img class="slide-image" src="fgh.jpg" alt="">
+                <img class="slide-image" src="ghj.jpg" alt="">
+                <img class="slide-image" src="IMG_1573.jpg" alt="">
+                <img class="slide-image" src="IMG_4439.jpg" alt="">
+                <img class="slide-image" src="IMG_4439sdgsdsggg.jpg" alt="">
+                <img class="slide-image" src="IMG_4440.jpg" alt="">
+                <img class="slide-image" src="IMG_4441.jpg" alt="">
+            </div>
+            <button class="prev-btn" onclick="prevPage()">← Vissza</button>
+            <button class="next-btn" onclick="nextPage()">Tovább →</button>
+        </div>
+
+        <!-- 6. oldal: Záró -->
+        <div class="page">
+            <div class="balloons">🎈🎈🎈</div>
+            <h2>Köszönöm, hogy vagy! 💝</h2>
+            <div class="final-message">
+                <p>Nyunyu, nem tudom, hol lennék nélküled... 🥺</p>
+                <p>Köszönöm, hogy mindig mellettem állsz. Hogy erős vagy, amikor nekem már nincs erőm.</p>
+                <p>Köszönöm, hogy mindent megteszel értünk, és hogy olyan keményen küzdesz a jövőnkért.</p>
+                <p><strong>Látom ezt. Értékelem. És olyan hálás vagyok érte. ❤️</strong></p>
+                <p>Te vagy a legnagyobb ajándék az életemben.</p>
+                <p>4 éve vagyunk együtt, és remélem, hogy még 400 év lesz előttünk... 💕</p>
+                <p class="big-text">Nagyon, de nagyon szeretlek! ❤️</p>
+                <p class="signature">Boldog születésnapot, Nyunyu! 🎂✨<br>- A te babácskád, örökké 💕</p>
+            </div>
+            <button class="prev-btn" onclick="prevPage()">← Vissza</button>
+            <button onclick="goToPage(0)">🔄 Kezdjük elölről</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const dots = document.querySelectorAll('.dot');
+
+        function nextPage() {
+            if (currentPage < pages.length - 1) {
+                goToPage(currentPage + 1);
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 0) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        function goToPage(index) {
+            pages[currentPage].classList.remove('active');
+            dots[currentPage].classList.remove('active');
+            currentPage = index;
+            pages[currentPage].classList.add('active');
+            dots[currentPage].classList.add('active');
+            
+            // Typewriter effekt minden szövegre
+            typewritePage();
+            
+            // Ha a képes oldalra lépünk, indítsuk a slideshow-t
+            if (index === 4) { // 5. oldal (0-tól indexelve)
+                startSlideshow();
+            }
+            
+            // Ha a számlálós oldalra lépünk
+            if (index === 2) { // 3. oldal
+                startCounter();
+            }
+        }
+
+        // Számláló animáció - átváltásos
+        function startCounter() {
+            const years = document.getElementById('years');
+            const months = document.getElementById('months');
+            const days = document.getElementById('days');
+            
+            if (!years || !months || !days) return;
+            
+            let y = 0, m = 0, d = 0;
+            
+            years.textContent = '0';
+            months.textContent = '0';
+            days.textContent = '0';
+            
+            // Napok számolása - gyorsabban!
+            const dayCounter = setInterval(() => {
+                d += 5; // Gyorsabb ugrások
+                if (d >= 365) d = 365;
+                days.textContent = d;
+                
+                if (d >= 365) {
+                    // Átváltás hónapra
+                    d = 0;
+                    m++;
+                    days.textContent = '0';
+                    months.textContent = m;
+                    
+                    if (m >= 12) {
+                        // Átváltás évre
+                        m = 0;
+                        y++;
+                        months.textContent = '0';
+                        years.textContent = y;
+                        
+                        if (y >= 4) {
+                            // Vége
+                            clearInterval(dayCounter);
+                            days.textContent = '0';
+                            months.textContent = '0';
+                            years.textContent = '4';
+                        }
+                    }
+                }
+            }, 1); // Még gyorsabb, 1ms
+        }
+
+        function typewritePage() {
+            const activePage = pages[currentPage];
+            const elements = activePage.querySelectorAll('h1, h2, p, .box-question, .cinema-text, .signature, .big-text');
+            
+            let totalDelay = 0;
+            
+            elements.forEach((element, index) => {
+                const originalText = element.textContent;
+                const textLength = originalText.length;
+                element.textContent = '';
+                element.style.opacity = '1';
+                
+                setTimeout(() => {
+                    let charIndex = 0;
+                    const typeInterval = setInterval(() => {
+                        if (charIndex < originalText.length) {
+                            element.textContent += originalText.charAt(charIndex);
+                            charIndex++;
+                        } else {
+                            clearInterval(typeInterval);
+                        }
+                    }, 50);
+                }, totalDelay);
+                
+                // Következő elem csak akkor kezd, ha az előző végzett
+                totalDelay += textLength * 50 + 300; // +300ms szünet elemek között
+            });
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToPage(index));
+        });
+
+        function openBox(box) {
+            box.classList.toggle('opened');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        function createFallingHeart() {
+            const container = document.getElementById('fallingHearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-falling');
+            
+            const leftPosition = Math.random() * 100;
+            const animationDuration = 5 + Math.random() * 5;
+            const delay = Math.random() * 5;
+            const size = 15 + Math.random() * 15;
+            
+            heart.style.left = leftPosition + '%';
+            heart.style.animationDuration = animationDuration + 's';
+            heart.style.animationDelay = delay + 's';
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, (animationDuration + delay) * 1000);
+        }
+
+        setInterval(createFallingHeart, 300);
+        
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createFallingHeart, i * 200);
+        }
+
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        music.currentTime = 0;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = '🎵';
+                musicBtn.style.opacity = '0.6';
+                isPlaying = false;
+            } else {
+                music.play();
+                musicBtn.innerHTML = '🔊';
+                musicBtn.style.opacity = '1';
+                isPlaying = true;
+            }
+        }
+
+        function toggleSecret() {
+            const overlay = document.getElementById('secretOverlay');
+            const message = document.getElementById('secretMessage');
+            overlay.classList.toggle('show');
+            message.classList.toggle('show');
+        }
+
+        function startEverything() {
+            // Konfetti robbanás!
+            createConfetti();
+            
+            music.play().then(() => {
+                musicBtn.innerHTML = '🔊';
+                musicBtn.style.opacity = '1';
+                isPlaying = true;
+            });
+            nextPage();
+        }
+
+        // Konfetti létrehozása
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#c06c84', '#667eea', '#764ba2', '#f093fb', '#f5576c'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 20);
+            }
+        }
+
+        // Csillogó cursor
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.8) { // Nem minden mozdulatnál
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                sparkle.style.width = (Math.random() * 15 + 5) + 'px';
+                sparkle.style.height = sparkle.style.width;
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        });
+
+        window.addEventListener('load', function() {
+            // Első oldal typewriter
+            typewritePage();
+            
+            music.play().then(() => {
+                musicBtn.innerHTML = '🔊';
+                musicBtn.style.opacity = '1';
+                isPlaying = true;
+            }).catch(() => {});
+        });
+
+        // Slideshow: minden kép egyszer, aztán megáll
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-image');
+        const totalSlides = slides.length;
+        let slideshowInterval;
+        let slideshowStarted = false;
+
+        function startSlideshow() {
+            if (slideshowStarted) return; // Ne induljon többször
+            slideshowStarted = true;
+            currentSlide = 0;
+            
+            slides.forEach(s => s.classList.remove('active'));
+            slides[0].classList.add('active');
+            
+            slideshowInterval = setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide++;
+                
+                if (currentSlide >= totalSlides) {
+                    clearInterval(slideshowInterval);
+                    currentSlide = totalSlides - 1;
+                }
+                
+                slides[currentSlide].classList.add('active');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
