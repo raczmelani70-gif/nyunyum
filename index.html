@@ -216,6 +216,7 @@
             font-weight: bold;
             color: #764ba2;
             margin-bottom: 10px;
+            opacity: 1 !important;
         }
 
         .box-lid {
@@ -229,15 +230,15 @@
             font-size: 0.95rem;
             font-weight: bold;
             color: #764ba2;
+            min-height: 60px;
         }
 
         .gift-box.opened .box-content {
             display: block;
-            animation: fadeIn 0.3s ease;
         }
 
         .gift-box.opened .box-question {
-            display: none;
+            display: block;
         }
 
         .gift-box.opened .box-lid {
@@ -588,8 +589,7 @@
         /* Typewriter effect */
         .page h1,
         .page h2,
-        .page p,
-        .page .box-question,
+        .page p:not(.box-question),
         .page .cinema-text,
         .page .signature,
         .page .big-text {
@@ -598,8 +598,7 @@
 
         .page.active h1,
         .page.active h2,
-        .page.active p,
-        .page.active .box-question,
+        .page.active p:not(.box-question),
         .page.active .cinema-text,
         .page.active .signature,
         .page.active .big-text {
@@ -668,18 +667,31 @@
         <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
     </div>
 
     <div class="container">
         <!-- 1. oldal: Kezdő - Boldog születésnapot -->
         <div class="page active">
             <div class="cake-animation">🎂</div>
-            <h1 class="typewriter">Boldog Születésnapot, Nyunyu!</h1>
-            <p>Készítettem neked valamit különlegeset... 💝</p>
-            <button class="next-btn" onclick="startEverything()">🎵 Kezdjük! 🎁</button>
+            <h1 class="typewriter">Születésnapod alkalmából készültem neked valamivel!!</h1>
+            <button class="next-btn" onclick="nextPage()">Nézd meg!</button>
         </div>
 
-        <!-- 2. oldal: Bábok találkozása -->
+        <!-- 2. oldal: Készen állsz? -->
+        <div class="page">
+            <h1 style="font-size: 3rem; margin: 60px 0;">Készen állsz?? 🤔</h1>
+            <button class="next-btn" style="font-size: 2rem; padding: 25px 60px;" onclick="nextPage()">IGEN!</button>
+        </div>
+
+        <!-- 3. oldal: Biztos? -->
+        <div class="page">
+            <h1 style="font-size: 3rem; margin: 60px 0;">BIZTOS?? 😏</h1>
+            <button class="next-btn" style="font-size: 2.5rem; padding: 30px 70px;" onclick="startEverything()">IGEEEEN!</button>
+        </div>
+
+        <!-- 4. oldal: Bábok találkozása -->
         <div class="page">
             <div style="position: relative; height: 300px; margin: 80px 0;">
                 <div id="person1" style="position: absolute; left: 10%; top: 50%; transform: translateY(-50%); font-size: 5rem; transition: all 3s ease;">👨</div>
@@ -690,7 +702,7 @@
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
 
-        <!-- 3. oldal: 4 év + Számláló -->
+        <!-- 5. oldal: 4 év + Számláló -->
         <div class="page">
             <h2>4 éve hogy boldogítsuk egymást... 💕</h2>
             <div class="text-box">
@@ -717,10 +729,9 @@
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
 
-        <!-- 4. oldal: Dobozok -->
+        <!-- 6. oldal: Dobozok -->
         <div class="page">
             <h2>Nyisd ki a dobozokat! 🎁</h2>
-            <p>Mindegyikben van egy válasz...</p>
             <div class="boxes-grid">
                 <div class="gift-box" onclick="openBox(this)">
                     <p class="box-question">Miért vagyok hálás?</p>
@@ -757,7 +768,7 @@
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
 
-        <!-- 5. oldal: Képek slideshow -->
+        <!-- 7. oldal: Képek slideshow -->
         <div class="page cinema-page">
             <p class="cinema-text-left">A GYERE ÁTNÁL TÖBBET ÉR A</p>
             <div class="slideshow-container">
@@ -796,7 +807,7 @@
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
 
-        <!-- 6. oldal: Záró -->
+        <!-- 8. oldal: Záró -->
         <div class="page">
             <div class="balloons">🎈🎈🎈</div>
             <h2>SZERELMEM! 💝</h2>
@@ -811,7 +822,7 @@
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
 
-        <!-- 7. oldal: Gyertyák -->
+        <!-- 9. oldal: Gyertyák -->
         <div class="page">
             <div class="balloons">🎂🎂🎂</div>
             <h2>Fújd el a gyertyákat! 🎂</h2>
@@ -832,7 +843,7 @@
             <button class="next-btn" onclick="nextPage()">Tovább →</button>
         </div>
 
-        <!-- 8. oldal: "Ajándék" (vicces) -->
+        <!-- 10. oldal: "Ajándék" (vicces) -->
         <div class="page">
             <h2>És a jól megérdemelt ajándékod... 🎁</h2>
             <p style="font-size: 1.2rem; margin: 30px 0;">Nyisd ki! 👇</p>
@@ -895,17 +906,17 @@
             typewritePage();
             
             // Ha a képes oldalra lépünk, indítsuk a slideshow-t
-            if (index === 4) { // 5. oldal (0-tól indexelve)
+            if (index === 6) { // 7. oldal (0-tól indexelve)
                 startSlideshow();
             }
             
             // Ha a 4 év oldalra lépünk - számláló
-            if (index === 2) { // 3. oldal
+            if (index === 4) { // 5. oldal
                 setTimeout(startCounter, 500); // Kis késleltetéssel indul
             }
             
             // Ha a bábok oldalra lépünk - animáció
-            if (index === 1) { // 2. oldal
+            if (index === 3) { // 4. oldal
                 setTimeout(startMeetingAnimation, 500);
             }
         }
@@ -958,7 +969,7 @@
 
         function typewritePage() {
             const activePage = pages[currentPage];
-            const elements = activePage.querySelectorAll('h1, h2, p, .box-question, .cinema-text, .signature, .big-text');
+            const elements = activePage.querySelectorAll('h1, h2, p:not(.box-question), .cinema-text, .signature, .big-text');
             
             let totalDelay = 0;
             
@@ -990,54 +1001,70 @@
         });
 
         function openBox(box) {
-            box.classList.toggle('opened');
+            if (box.classList.contains('opened')) return; // Már nyitva van
+            
+            box.classList.add('opened');
+            
+            // Typewriter a válaszhoz
+            const contentDiv = box.querySelector('.box-content');
+            const originalText = contentDiv.textContent;
+            contentDiv.textContent = '';
+            contentDiv.style.display = 'block';
+            
+            let charIndex = 0;
+            const typeInterval = setInterval(() => {
+                if (charIndex < originalText.length) {
+                    contentDiv.textContent += originalText.charAt(charIndex);
+                    charIndex++;
+                } else {
+                    clearInterval(typeInterval);
+                }
+            }, 50); // 50ms per karakter
             
             // Konfetti a dobozból!
-            if (box.classList.contains('opened')) {
-                const rect = box.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height / 2;
-                
-                for (let i = 0; i < 20; i++) {
-                    setTimeout(() => {
-                        const particle = document.createElement('div');
-                        particle.style.position = 'fixed';
-                        particle.style.left = centerX + 'px';
-                        particle.style.top = centerY + 'px';
-                        particle.style.width = '8px';
-                        particle.style.height = '8px';
-                        particle.style.borderRadius = '50%';
-                        particle.style.background = ['#ff6b9d', '#667eea', '#f093fb', '#ffd700'][Math.floor(Math.random() * 4)];
-                        particle.style.pointerEvents = 'none';
-                        particle.style.zIndex = '9999';
+            const rect = box.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'fixed';
+                    particle.style.left = centerX + 'px';
+                    particle.style.top = centerY + 'px';
+                    particle.style.width = '8px';
+                    particle.style.height = '8px';
+                    particle.style.borderRadius = '50%';
+                    particle.style.background = ['#ff6b9d', '#667eea', '#f093fb', '#ffd700'][Math.floor(Math.random() * 4)];
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '9999';
+                    
+                    const angle = (Math.PI * 2 * i) / 20;
+                    const velocity = 100 + Math.random() * 100;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+                    
+                    document.body.appendChild(particle);
+                    
+                    let posX = centerX;
+                    let posY = centerY;
+                    let frame = 0;
+                    
+                    const animate = () => {
+                        frame++;
+                        posX += vx * 0.05;
+                        posY += vy * 0.05 + frame * 0.5;
                         
-                        const angle = (Math.PI * 2 * i) / 20;
-                        const velocity = 100 + Math.random() * 100;
-                        const vx = Math.cos(angle) * velocity;
-                        const vy = Math.sin(angle) * velocity;
+                        particle.style.left = posX + 'px';
+                        particle.style.top = posY + 'px';
+                        particle.style.opacity = 1 - (frame / 60);
                         
-                        document.body.appendChild(particle);
-                        
-                        let posX = centerX;
-                        let posY = centerY;
-                        let frame = 0;
-                        
-                        const animate = () => {
-                            frame++;
-                            posX += vx * 0.05;
-                            posY += vy * 0.05 + frame * 0.5;
-                            
-                            particle.style.left = posX + 'px';
-                            particle.style.top = posY + 'px';
-                            particle.style.opacity = 1 - (frame / 60);
-                            
-                            if (frame < 60) requestAnimationFrame(animate);
-                            else particle.remove();
-                        };
-                        
-                        animate();
-                    }, i * 10);
-                }
+                        if (frame < 60) requestAnimationFrame(animate);
+                        else particle.remove();
+                    };
+                    
+                    animate();
+                }, i * 10);
             }
         }
 
